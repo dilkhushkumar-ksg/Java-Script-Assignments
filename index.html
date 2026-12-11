@@ -4,64 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript Assignments</title>
+
+    <title>My JavaScript Assignments</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f2f4f8;
-            text-align: center;
-            padding: 30px;
+            background-color: #f4f6f6;
+            padding: 25px 15px;
         }
 
         h1 {
-            color: #222;
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 25px;
+            font-size: 28px;
         }
 
         .container {
             max-width: 600px;
             margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
         }
 
         .assignment {
             display: block;
-            background: white;
-            color: #222;
             text-decoration: none;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px #ccc;
+            color: #1769aa;
+            background: #f8f9fa;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border-left: 4px solid #0875c9;
+            border-radius: 7px;
+            font-weight: bold;
             transition: 0.3s;
         }
 
         .assignment:hover {
-            background: #2563eb;
+            background: #0866c5;
             color: white;
-            transform: scale(1.02);
+            transform: translateX(5px);
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                padding: 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>JavaScript Assignments</h1>
-    <p>Select Your Assignment</p>
+    <h1>My JavaScript Assignments</h1>
 
-    <div class="container" id="assignments"></div>
+    <div class="container" id="assignmentList">
+
+    </div>
 
     <script>
-        let container = document.getElementById("assignments");
+
+        let assignmentList = document.getElementById("assignmentList");
 
         for (let i = 1; i <= 13; i++) {
+
             let link = document.createElement("a");
 
-            link.href = "All%20Assignments/Assignment" + i + ".html";
-            link.className = "assignment";
-            link.innerText = "Assignment " + i;
+            let number = i < 10 ? "0" + i : i;
 
-            container.appendChild(link);
+            link.href = "All%20Assignments/Assignment" + i + ".html";
+
+            link.className = "assignment";
+
+            link.innerText = "Assignment " + number;
+
+            assignmentList.appendChild(link);
+
         }
+
     </script>
 
 </body>
